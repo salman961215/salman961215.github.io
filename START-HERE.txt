@@ -1,0 +1,48 @@
+MUHAMMAD SALMAN — GITHUB PAGES WEBSITE
+
+Open index.html to preview the website. Keep the media folder beside it.
+This is a static website: no build command, API key, or package install is needed.
+
+INCLUDED MEDIA
+Profile portrait; AGRI-BT workflow figure; greenhouse robot demonstration;
+two greenhouse simulation videos; haptic framework figure; haptic demonstration.
+Videos are web copies encoded with H.264 video, AAC audio where present, and
+MP4 fast-start metadata. All are below GitHub's 25 MiB browser-upload limit.
+The original uploaded ZIP was preserved separately.
+
+GITHUB PAGES
+Publish the contents of this folder at the root of a repository named
+salman961215.github.io in the salman961215 account. Then select Settings >
+Pages > Deploy from a branch > main > / (root) > Save.
+The .nojekyll file preserves this as a plain static site.
+Expected address: https://salman961215.github.io/
+An expected address is not confirmation that publishing has completed.
+
+EDITING
+index.html: Biography, education, experience, and contact details.
+research-data.js: Projects, publications, and media associations.
+app.js: Galleries, filtering, and search. style.css: Desktop and mobile design.
+media/: Portrait, figures, posters, and videos.
+
+Add videos to a project's videos array in research-data.js:
+{"type":"file","src":"media/example.mp4","title":"Demonstration title",
+ "poster":"media/example-poster.jpg","caption":"Brief description"}
+YouTube: {"type":"youtube","id":"VIDEO_ID","title":"Demonstration title"}
+Vimeo: {"type":"vimeo","id":"123456789","title":"Demonstration title"}
+
+For a scientific figure, set image, imageAlt, and imageFit: "contain".
+Extra figures can go in the images array:
+{"src":"media/figure.webp","alt":"Description","caption":"Figure caption"}
+
+Use forward-slash relative URLs with exact filename case. Do not use local
+Windows paths or file:// URLs on the published site.
+
+CONTENT STATUS
+Academic content follows the supplied CV. The site states that the PhD defence
+was completed on 20 October 2026; it does not claim formal degree conferral.
+Published, in press, under review, submitted, and in-preparation work retain
+separate labels. Publication details were not checked with publishers.
+Remaining conceptual diagrams are original illustrations.
+
+Optional next additions: direct Google Scholar URL, new project media, updates
+to affiliation or publication statuses.

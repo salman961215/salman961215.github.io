@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f3f">
+  <meta name="description" content="Muhammad Salman — robotics and AI researcher working on language-guided robotics, haptic teleoperation, and reliable physical robot execution.">
+  <title>Muhammad Salman · Robotics & AI</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="research-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Muhammad Salman home"><span class="mark">ms<span>↗</span></span><span>Muhammad Salman<small>ROBOTICS & AI</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact</a><a class="nav-cv" href="Muhammad_Salman_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="home" class="hero wrapper" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> MUHAMMAD SALMAN · ABU DHABI, UAE</p>
+        <h1 id="hero-title">From human intent<br>to <em>robot action.</em></h1>
+        <p class="hero-intro">I connect language, vision, and touch to help robots act in the physical world.</p>
+        <p class="hero-detail">Robotics & AI researcher working on language-guided mobile manipulation, haptic teleoperation, and reliable robot execution.</p>
+        <div class="hero-actions"><a class="button primary" href="#research">Explore my research <span>↘</span></a><a class="text-link" href="Muhammad_Salman_CV.pdf" target="_blank" rel="noopener">Read my CV ↗</a></div>
+        <div class="hero-note"><span>PhD defence completed</span><strong>20 October 2026 · Khalifa University</strong></div>
+      </div>
+      <div class="hero-visual" aria-label="Greenhouse robotics demonstration">
+        <div class="visual-top"><span class="tiny-square"></span> RESEARCH IN THE PHYSICAL WORLD <span class="visual-index">01 / FIELD ROBOTICS</span></div>
+        <a class="hero-media-link" href="#project/agri-bt" aria-label="Watch the AGRI-BT greenhouse demonstrations"><img src="media/greenhouse-demonstration-poster.jpg" alt="TIAGo Pro among tomato plants in the greenhouse" width="1000" height="564"><span class="hero-play"><b aria-hidden="true">▶</b> Watch the greenhouse demonstrations <span aria-hidden="true">↗</span></span></a>
+        <div class="visual-caption"><span class="visual-label">LANGUAGE</span><span>→</span><span class="visual-label">PLAN</span><span>→</span><span class="visual-label">SENSE & ACT</span></div>
+        <p class="illustration-note">AGRI-BT · greenhouse robotics</p>
+      </div>
+    </section>
+    <div class="stats wrapper" aria-label="Research overview from the supplied CV"><div><strong>11</strong><span>Published peer-reviewed works</span></div><div><strong>6</strong><span>First-author publications</span></div><div><strong>Vision + touch</strong><span>Multimodal robot perception</span></div><div><strong>Lab → field</strong><span>Real greenhouse deployment</span></div></div>
+
+    <section id="research" class="section wrapper" aria-labelledby="research-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / RESEARCH & PROJECTS</p><h2 id="research-title">Ideas put into motion.</h2></div><p>From foundation models to contact-rich manipulation — research grounded in real robot experiments.</p></div>
+      <div class="filter-row" role="group" aria-label="Filter research projects"><button class="filter active" data-filter="all" aria-pressed="true">All work <span id="project-count"></span></button><button class="filter" data-filter="language" aria-pressed="false">Language & planning</button><button class="filter" data-filter="perception" aria-pressed="false">Vision & touch</button><button class="filter" data-filter="haptics" aria-pressed="false">Haptics & learning</button><button class="filter" data-filter="control" aria-pressed="false">Control & systems</button></div>
+      <p id="project-announcement" class="sr-only" aria-live="polite"></p>
+      <div id="project-grid" class="project-grid"></div>
+      <button id="show-projects" class="button outline all-projects">View all projects <span>↓</span></button>
+      <p class="section-footnote">Explore the AGRI-BT and haptic teleoperation projects for research figures and demonstration videos. Other project cards use conceptual illustrations.</p>
+      <noscript><p>Enable JavaScript to browse project summaries and publication filters. The complete research record is available in the <a href="Muhammad_Salman_CV.pdf">CV</a>.</p></noscript>
+    </section>
+
+    <section id="publications" class="publication-section"><div class="wrapper section">
+      <div class="section-heading"><div><p class="eyebrow">02 / PUBLICATIONS</p><h2>Research, in print.</h2></div><p>Journal articles, conference papers, and ongoing work. Publication statuses follow the supplied CV.</p></div>
+      <div class="publication-tools"><div class="publication-tabs" role="group" aria-label="Filter publications"><button class="pub-tab active" data-status="published" aria-pressed="true">Published <span>11</span></button><button class="pub-tab" data-status="ongoing" aria-pressed="false">Ongoing work <span>7</span></button><button class="pub-tab" data-status="all" aria-pressed="false">All</button></div><label class="publication-search"><span aria-hidden="true">⌕</span><input id="publication-search" type="search" placeholder="Search publications" aria-label="Search publications by title, author, or venue"></label></div>
+      <p id="publication-count" class="sr-only" aria-live="polite"></p><div id="publication-list"></div>
+      <p class="section-footnote">In press, under review, submitted, and in preparation are shown separately from published work.</p>
+    </div></section>
+
+    <section id="about" class="section wrapper" aria-labelledby="about-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / THE RESEARCHER</p><h2 id="about-title">A human perspective<br>on autonomous systems.</h2></div><img class="about-avatar portrait" src="media/muhammad-salman.jpg" alt="Muhammad Salman" width="115" height="115" loading="lazy"></div>
+      <div class="about-grid"><div class="about-copy"><p class="large-copy">I’m Muhammad Salman, a robotics researcher based in Abu Dhabi, UAE.</p><p>My doctoral research connects LLM planning, VLM perception, and physical robot execution. I ground natural-language instructions into adaptive behaviour trees, using visual and tactile sensing on a TIAGo Pro mobile manipulator.</p><p>I’m interested in meaningful human control, transparent robot decisions, uncertainty-aware assistance, and learning from human guidance — including imitation learning and vision-language-action models.</p><p>Alongside robotics research, I completed Cambridge EnterpriseTECH with Distinction, exploring technology commercialisation and team feasibility work.</p><div class="social-links"><a href="https://github.com/salman961215" target="_blank" rel="noopener">GitHub ↗</a><a href="https://orcid.org/0000-0002-5818-1364" target="_blank" rel="noopener">ORCID ↗</a><a href="https://www.linkedin.com/in/muhammad-salman-46a723128" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><div><h3 class="subheading">Education</h3><div class="timeline"><article><span>2023 – 2026</span><h4>PhD in Engineering · Mechanical Engineering</h4><p>Khalifa University, UAE</p><small>Defence successfully completed 20 October 2026<br>Advisor: Dr. Irfan Hussain</small></article><article><span>2020 – 2022 · awarded Feb 2023</span><h4>MS in Mechanical Engineering</h4><p>Pusan National University, South Korea</p><small>Intelligent Control and Automation · GPA 4.39/4.50<br>Ranked 1st of 4 in class</small></article><article><span>2015 – 2019</span><h4>Bachelor of Mechatronics Engineering</h4><p>Air University, Islamabad, Pakistan</p><small>Honors · CGPA 3.55/4.00</small></article></div></div></div>
+      <div class="experience-block"><div><h3 class="subheading">Research & teaching</h3><div class="experience-item"><span>2023 – 2026</span><div><h4>Doctoral Researcher</h4><p>Agri-Robotics Laboratory · Khalifa University</p></div></div><div class="experience-item"><span>2020 – 2023</span><div><h4>Graduate Researcher & Research Assistant</h4><p>Measurement and Control Laboratory · Pusan National University</p></div></div><div class="experience-item"><span>2019 – 2020</span><div><h4>Lab Engineer</h4><p>National University of Sciences and Technology, Islamabad</p></div></div><p class="teaching-note">Three years as a Teaching Assistant at Khalifa University, supporting Introduction to Robotics and Computer Control Systems, and training undergraduate interns.</p></div><div><h3 class="subheading">Tools of the trade</h3><div id="skill-groups"></div><h3 class="subheading recognition-heading">Beyond the lab</h3><p class="recognition">Cambridge EnterpriseTECH · Distinction, 2026<br>ICINCO 2025 · Marbella, Spain<br>Al Ain Future Business Forum · 2026</p></div></div>
+    </section>
+
+    <section id="contact" class="wrapper contact-section"><div><p class="eyebrow">04 / LET’S CONNECT</p><h2>Good research starts<br>with a conversation.</h2><p>For research discussions, collaborations, and opportunities in robotics and AI.</p><a class="contact-email" href="mailto:m.salman600qureshi@gmail.com">m.salman600qureshi@gmail.com <span>↗</span></a></div><a class="button light" href="Muhammad_Salman_CV.pdf" target="_blank" rel="noopener">View full CV <span>↗</span></a></section>
+  </main>
+  <footer class="wrapper"><p>© 2026 Muhammad Salman</p><p>Language · Vision · Touch · Action</p><a href="#home">Back to top ↑</a></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Close project details">×</button><div id="dialog-content"></div></dialog>
+</body>
+</html>
