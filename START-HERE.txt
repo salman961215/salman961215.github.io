@@ -54,3 +54,16 @@ project text, media, or relatedPublicationIds in research-data.js, regenerate:
   python build-projects.py
 Project pages link to their relevant papers in the main Publications section.
 Publication-status text is intentionally absent from project cards and pages.
+
+FEATURED VIDEO
+Set "featured": true on one file video in a project's videos array to use it
+as the homepage card preview and the lead video on its project page. It plays
+muted, autoplays, and loops, with player controls available to pause or unmute.
+The remaining videos and all project figures are retained below it.
+
+SEARCH DISCOVERY
+The build also generates robots.txt and sitemap.xml for the homepage and all
+ten project pages. Update CONTENT_UPDATED in build-projects.py when changing
+page content. Keep the homepage canonical URL and Google verification meta tag.
+Submit https://salman961215.github.io/sitemap.xml in Google Search Console.
+Indexing and rankings are decided by Google and can take time after submission.

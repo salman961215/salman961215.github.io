@@ -6,7 +6,10 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "20261129-static-content"
+VERSION = "20261129-search-video"
+SITE_URL = "https://salman961215.github.io/"
+# Change this date when the generated page content changes, not on every build.
+CONTENT_UPDATED = "2026-11-29"
 DATA = json.loads((ROOT / "research-data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 PROJECTS = DATA["projects"]
 IDS = [p["id"] for p in PROJECTS]
@@ -28,20 +31,33 @@ def asset(value):
     assert (ROOT / value).is_file(), value
     return text("../" + value)
 
-def video_html(video, index):
+def file_player(video, title, *, autoplay=False, homepage=False, css_class=""):
+    media_url = home_asset if homepage else asset
+    poster = f' poster="{media_url(video["poster"])}"' if video.get("poster") else ""
+    playback = " autoplay muted loop" if autoplay else ""
+    class_attr = f' class="{text(css_class)}"' if css_class else ""
+    return f'<video{class_attr} controls controlsList="nodownload" playsinline{playback} preload="metadata" aria-label="{text(title)}" src="{media_url(video["src"])}"{poster}>Your browser does not support embedded video.</video>'
+
+def featured_video(project):
+    featured = [v for v in [project.get("video"), *project.get("videos", [])] if v and v.get("featured")]
+    assert len(featured) <= 1, f'Multiple featured videos for {project["id"]}'
+    if featured:
+        assert featured[0].get("type") == "file", "Featured autoplay videos must be local files"
+    return featured[0] if featured else None
+
+def video_html(video, index, *, featured=False):
     title = text(video.get("title") or f"Project demonstration {index + 1}")
     caption = f"<p>{text(video['caption'])}</p>" if video.get("caption") else ""
     kind = video.get("type")
     if kind == "file":
-        poster = f' poster="{asset(video["poster"])}"' if video.get("poster") else ""
-        player = f'<video controls controlsList="nodownload" playsinline preload="metadata" aria-label="{title}" src="{asset(video["src"])}"{poster}>Your browser does not support embedded video.</video>'
+        player = file_player(video, video.get("title") or f"Project demonstration {index + 1}", autoplay=featured)
     elif kind == "youtube" and re.fullmatch(r"[\w-]{11}", video.get("id", "")):
         player = f'<iframe src="https://www.youtube-nocookie.com/embed/{text(video["id"])}" title="{title}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
     elif kind == "vimeo" and re.fullmatch(r"\d+", video.get("id", "")):
         player = f'<iframe src="https://player.vimeo.com/video/{text(video["id"])}" title="{title}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
     else:
         raise ValueError("Unsupported project video")
-    return f'<figure class="media-item video-item">{player}<figcaption><strong>{title}</strong>{caption}</figcaption></figure>'
+    return f'<figure class="media-item video-item{" project-lead-video" if featured else ""}">{player}<figcaption><strong>{title}</strong>{caption}</figcaption></figure>'
 
 def home_asset(value):
     url = asset(value)
@@ -50,7 +66,10 @@ def home_asset(value):
 def project_card(project):
     pid = project["id"]
     image = ""
-    if project.get("image"):
+    featured = featured_video(project)
+    if featured:
+        image = f'<div class="project-art image-fit-cover">{file_player(featured, project["title"] + ": " + featured["title"], autoplay=True, homepage=True, css_class="project-image")}</div>'
+    elif project.get("image"):
         fit = "cover" if project.get("imageFit") == "cover" else "contain"
         image = f'<div class="project-art image-fit-{fit}"><img class="project-image" src="{home_asset(project["image"])}" alt="{text(project.get("imageAlt") or project["title"])}" loading="lazy" draggable="false"></div>'
     videos = [v for v in [project.get("video"), *project.get("videos", [])] if v]
@@ -103,9 +122,13 @@ def project_html(project):
         if key not in seen:
             seen.add(key)
             unique_videos.append(video)
-    videos = unique_videos
+    featured = featured_video(project)
+    hero = video_html(featured, 0, featured=True) if featured else figure
+    videos = [v for v in unique_videos if not featured or (v.get("type"), v.get("src") or v.get("id")) != (featured.get("type"), featured.get("src") or featured.get("id"))]
     demonstrations = '<section class="project-media" aria-label="Project demonstration videos"><h2>Demonstrations</h2><div class="video-gallery">' + "".join(video_html(v, i) for i, v in enumerate(videos)) + '</div></section>' if videos else ""
     images = [i for i in project.get("images", []) if i["src"] != image]
+    if featured and image:
+        images.insert(0, {"src": image, "alt": project.get("imageAlt") or project["title"], **main})
     figures = ""
     if images:
         items = []
@@ -120,9 +143,9 @@ def project_html(project):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfcff">
-  <title>{title} | Muhammad Salman</title>
+  <title>{title} | Muhammad Salman | Robotics Research</title>
   <meta name="description" content="{summary}">
-  <link rel="canonical" href="https://salman961215.github.io/projects/{pid}.html">
+  <link rel="canonical" href="{SITE_URL}projects/{pid}.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="../style.css?v={VERSION}">
@@ -141,7 +164,7 @@ def project_html(project):
       <p class="eyebrow">{text(project["eyebrow"])}</p>
       <h1>{title}</h1>
       <p class="lead">{summary}</p>
-      {figure}
+      {hero}
       {overview}
       {demonstrations}
       {figures}
@@ -160,4 +183,9 @@ if __name__ == "__main__":
     for project in PROJECTS:
         (destination / f'{project["id"]}.html').write_text(project_html(project), encoding="utf-8")
     render_homepage()
+    urls = [SITE_URL, *[f"{SITE_URL}projects/{pid}.html" for pid in IDS]]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += "".join(f"  <url><loc>{text(url)}</loc><lastmod>{CONTENT_UPDATED}</lastmod></url>\n" for url in urls)
+    (ROOT / "sitemap.xml").write_text(sitemap + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     print(f"Generated {len(PROJECTS)} standalone project pages and homepage entries for {len(DATA['publications'])} publications.")

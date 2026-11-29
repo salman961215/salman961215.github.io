@@ -43,6 +43,7 @@ window.RESEARCH_DATA = {
         {
           "type": "file",
           "src": "media/greenhouse-demonstration.mp4",
+          "featured": true,
           "poster": "media/greenhouse-demonstration-poster.jpg",
           "title": "Robot demonstration in the greenhouse",
           "caption": "TIAGo Pro operating among greenhouse crops."
