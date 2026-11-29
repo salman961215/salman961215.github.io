@@ -1,0 +1,35 @@
+Official Google Fonts files, retrieved 29 November 2026.
+These files are unmodified WOFF2 Latin and Latin Extended subsets.
+
+Google Fonts stylesheet used to resolve official font URLs:
+https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Poppins:wght@600;700&display=swap
+
+Inter variable, normal style, weights 400-700:
+inter-latin-variable.woff2
+https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+inter-latin-ext-variable.woff2
+https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2
+
+Poppins, normal style, weight 600:
+poppins-latin-600.woff2
+https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2
+poppins-latin-ext-600.woff2
+https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1JlFc-K.woff2
+
+Poppins, normal style, weight 700:
+poppins-latin-700.woff2
+https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2
+poppins-latin-ext-700.woff2
+https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1JlFc-K.woff2
+
+Licenses (SIL Open Font License 1.1):
+OFL-Inter.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt
+OFL-Poppins.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/OFL.txt
+
+Use separate unicode-range declarations for Latin and Latin Extended files.
+The Latin subset includes Latin-1 accents, middot, typographic quotes,
+en/em dashes, and the U+2000-206F general punctuation range. Latin Extended
+adds the broader Latin diacritics. Symbols outside these ranges use the
+stylesheet's ordinary system-font fallback.
