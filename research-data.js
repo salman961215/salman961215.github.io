@@ -6,12 +6,12 @@ window.RESEARCH_DATA = {
       "category": "language",
       "eyebrow": "Language-guided greenhouse robotics",
       "status": "Published · 2026",
-      "summary": "Grounding natural-language instructions into behaviour trees that connect language planning, perception and physical execution on a TIAGo Pro mobile manipulator.",
+      "summary": "I developed a language-to-behaviour-tree pipeline for greenhouse tasks, including dataset construction, CodeLlama-7B adaptation and ROS 2 integration. The system connects validated plans to predefined robot capabilities and was evaluated on a TIAGo Pro in a real greenhouse.",
       "details": [
-        "Built a 1,187-pair instruction-to-Behaviour-Tree dataset and adapted CodeLlama-7B with LoRA/rsLoRA. Validated plans were connected to predefined capabilities through ROS 2, BehaviorTree.CPP and Nav2.",
-        "Following laboratory trials, deployed TIAGo Pro in a real greenhouse, integrating navigation, RGB-D inspection, visual and tactile sensing, and manipulation. Conducted field data collection and teleoperation.",
-        "Evaluated task meaning beyond syntax: 50 of 59 plans met the complete task contract in a pre-specified manual review. The schema gate rejected seven of nine incorrect plans and admitted two, demonstrating limits of structural validation.",
-        "Compared local F16 and Q4 GGUF inference on an RTX 4090. Q4 reduced model size by 69.7% and median latency from 3.71 s to 1.96 s, with a measured output-quality trade-off."
+        "Built a 1,187-pair instruction-to-behaviour-tree dataset and adapted CodeLlama-7B using LoRA/rsLoRA. Integrated plan execution with ROS 2, BehaviorTree.CPP and Nav2.",
+        "Deployed TIAGo Pro in a real greenhouse after laboratory trials, integrating navigation, RGB-D inspection, visual and tactile sensing, and manipulation.",
+        "In a pre-specified manual review, 50 of 59 plans met the complete task contract. The schema gate rejected seven of nine incorrect plans and admitted two.",
+        "On an RTX 4090, Q4 GGUF inference reduced model size by 69.7% and median latency from 3.71 s to 1.96 s relative to F16, with a measured output-quality trade-off."
       ],
       "keyPoints": [
         "1,187 instruction–behaviour-tree pairs",
@@ -67,16 +67,16 @@ window.RESEARCH_DATA = {
       "id": "humaripe",
       "title": "HumaRipe",
       "category": "perception",
-      "eyebrow": "Vision and touch for fruit assessment",
+      "eyebrow": "Vision–tactile fruit assessment",
       "status": "Manuscript in preparation",
-      "summary": "A see-then-touch capability for robotic tomato ripeness assessment using visual target screening and bilateral GelSight sensing.",
+      "summary": "I developed a robotic tomato-assessment capability combining visual target screening with bilateral GelSight sensing. The work includes controlled palpation, acquisition checks, retry and safe retraction, together with penetrometer measurements and a robot tactile archive for firmness evaluation.",
       "details": [
-        "Developed HumaRipe with controlled palpation, acquisition checks, retry and safe retraction in a predefined see-then-touch capability.",
-        "Integrated RealSense RGB-D, bilateral GelSight, TF and ROS bags. Established a 504-fruit penetrometer study and a separate 117-fruit robot tactile archive.",
-        "Firmness regression reached R² = 0.55 on 107 screened fruits with grouped five-fold validation."
+        "Implemented visual screening followed by controlled palpation with bilateral GelSight sensing, including acquisition checks, retry and safe retraction.",
+        "Integrated RealSense RGB-D, GelSight, TF and ROS bags. Established a 504-fruit penetrometer study and a separate 117-fruit robot tactile archive.",
+        "Firmness regression achieved R² = 0.55 on 107 screened fruits using grouped five-fold validation."
       ],
       "keyPoints": [
-        "Visual screening + bilateral GelSight",
+        "Visual screening and bilateral GelSight",
         "Separate 504-fruit and 117-fruit studies",
         "R² = 0.55 on 107 screened fruits"
       ],
@@ -89,18 +89,37 @@ window.RESEARCH_DATA = {
       "video": null,
       "relatedPublicationIds": [
         "p1"
+      ],
+      "image": "media/humaripe-framework.webp",
+      "imageAlt": "HumaRipe visual and tactile assessment workflow beside human fruit assessment methods",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/humaripe-framework.webp",
+          "alt": "HumaRipe visual and tactile assessment workflow beside human fruit assessment methods",
+          "caption": "HumaRipe workflow: navigate to the inspection point, identify the fruit, and acquire tactile measurements."
+        }
+      ],
+      "videos": [
+        {
+          "type": "file",
+          "src": "media/humaripe-demonstration.mp4",
+          "poster": "media/humaripe-demonstration-poster.jpg",
+          "title": "HumaRipe laboratory demonstration",
+          "caption": "Robot operation alongside camera, tactile sensing, and software views."
+        }
       ]
     },
     {
       "id": "haptic-teleoperation",
       "title": "Haptic agricultural teleoperation",
       "category": "haptics",
-      "eyebrow": "Human guidance and robot interaction",
+      "eyebrow": "Haptic feedback for supervised manipulation",
       "status": "Submitted · under revision",
-      "summary": "Proximity and tactile feedback translated into haptic cues for supervised agricultural manipulation.",
+      "summary": "I contributed proximity- and tactile-to-haptic mappings, software integration and experimental analysis for supervised agricultural manipulation. A laboratory comparison evaluated haptic assistance against vision-only feedback across 36 executions, with 17/18 and 11/18 successful executions, respectively.",
       "details": [
-        "Contributed proximity/tactile-to-haptic mappings, software integration and experimental analysis for supervised agricultural manipulation.",
-        "A laboratory study recorded 17 successes in 18 haptic-assisted executions versus 11 in 18 with vision-only feedback, across 36 executions."
+        "Mapped proximity and tactile measurements to haptic cues and contributed to software integration and experimental analysis.",
+        "Across 36 laboratory executions, haptic assistance achieved 17/18 successes compared with 11/18 using vision-only feedback."
       ],
       "keyPoints": [
         "Proximity/tactile-to-haptic mappings",
@@ -143,10 +162,10 @@ window.RESEARCH_DATA = {
       "category": "haptics",
       "eyebrow": "Learning from human demonstrations",
       "status": "Submitted to ICRA 2027",
-      "summary": "Contact-aware tomato harvesting through a haptic demonstration-guided diffusion policy.",
+      "summary": "Hapti-Harvest studies contact-aware tomato harvesting using a diffusion policy guided by haptic demonstrations. My contributions include haptic teleoperation, demonstration data collection, robot integration, experiments and manuscript writing. The work is submitted to ICRA 2027.",
       "details": [
-        "Contributed haptic teleoperation and demonstration data, robot integration, experiments and writing for Hapti-Harvest.",
-        "The work studies a haptic demonstration-guided diffusion policy for contact-aware tomato harvesting. The manuscript is submitted to ICRA 2027."
+        "Contributed haptic teleoperation and demonstration data for a diffusion policy for contact-aware tomato harvesting.",
+        "Contributed to robot integration, experiments and manuscript writing."
       ],
       "keyPoints": [
         "Haptic demonstration collection",
@@ -162,6 +181,18 @@ window.RESEARCH_DATA = {
       "video": null,
       "relatedPublicationIds": [
         "s4"
+      ],
+      "image": "media/hapti-harvest-poster.jpg",
+      "imageAlt": "Hapti-Harvest presentation showing haptic demonstration collection",
+      "imageFit": "contain",
+      "videos": [
+        {
+          "type": "file",
+          "src": "media/hapti-harvest.mp4",
+          "poster": "media/hapti-harvest-poster.jpg",
+          "title": "Hapti-Harvest project presentation",
+          "caption": "Haptic demonstration collection and contact-aware harvesting execution."
+        }
       ]
     },
     {
@@ -170,10 +201,9 @@ window.RESEARCH_DATA = {
       "category": "control",
       "eyebrow": "Whole-body mobile manipulation",
       "status": "Submitted to ICRA 2027",
-      "summary": "Whole-body informed transition refinement for mobile bimanual manipulation.",
+      "summary": "I co-authored WITR, a study of whole-body informed transition refinement for mobile bimanual manipulation, submitted to ICRA 2027.",
       "details": [
-        "Co-authored WITR, a study of whole-body informed transition refinement for mobile bimanual manipulation.",
-        "The manuscript is submitted to ICRA 2027."
+        "Co-authored the study on whole-body informed transition refinement for mobile bimanual manipulation."
       ],
       "keyPoints": [
         "Whole-body transition refinement",
@@ -188,6 +218,25 @@ window.RESEARCH_DATA = {
       "video": null,
       "relatedPublicationIds": [
         "s3"
+      ],
+      "image": "media/witr-framework.webp",
+      "imageAlt": "Mobile bimanual robot and diagrams comparing transition refinement paths",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/witr-framework.webp",
+          "alt": "Mobile bimanual robot and diagrams comparing transition refinement paths",
+          "caption": "Whole-body transition refinement for manipulation tasks involving grasp, transport, and release."
+        }
+      ],
+      "videos": [
+        {
+          "type": "file",
+          "src": "media/witr-demonstration.mp4",
+          "poster": "media/witr-demonstration-poster.jpg",
+          "title": "WITR project presentation",
+          "caption": "Simulated manipulation tasks, method overview, and project results."
+        }
       ]
     },
     {
@@ -196,11 +245,11 @@ window.RESEARCH_DATA = {
       "category": "perception",
       "eyebrow": "CLIP-LLM and BLIP-LLM",
       "status": "Published, in press and under review",
-      "summary": "Connecting vision–language models, language-based decisions and agricultural actuation for greenhouse plant-disease management.",
+      "summary": "I adapted CLIP and BLIP-2 for plant-disease perception and developed language–perception integration for greenhouse management. The research includes CLIP-LLM, BLIP-LLM and a review of the perception-to-actuation pipeline for disease detection and precision spraying.",
       "details": [
-        "Adapted CLIP and BLIP-2 for plant-disease perception and developed language/perception integration and precision-spraying research.",
+        "Adapted CLIP and BLIP-2 for plant-disease perception and integrated language-based decisions with agricultural robotics research.",
         "BLIP-2 achieved 88.51% accuracy and 80.00% macro-F1 on 2,141 source-independent cassava test images.",
-        "CLIP-LLM was published at ICINCO 2025. The BLIP-LLM chapter is accepted and in press. A separate sense-decide-spray review manuscript is under review with minor revision."
+        "CLIP-LLM was published at ICINCO 2025. BLIP-LLM is accepted and in press. The sense-decide-spray review is under review with minor revision."
       ],
       "keyPoints": [
         "2,141 source-independent test images",
@@ -219,6 +268,25 @@ window.RESEARCH_DATA = {
         "c1",
         "b1",
         "s1"
+      ],
+      "image": "media/precision-spraying-framework.webp",
+      "imageAlt": "Precision spraying concept connecting plant disease perception, a depth camera, flow control, and a solenoid valve",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/precision-spraying-framework.webp",
+          "alt": "Precision spraying concept connecting plant disease perception, a depth camera, flow control, and a solenoid valve",
+          "caption": "Perception and flow-control components of the precision spraying system."
+        }
+      ],
+      "videos": [
+        {
+          "type": "file",
+          "src": "media/precision-sprayer-animation.mp4",
+          "poster": "media/precision-sprayer-animation-poster.jpg",
+          "title": "Precision sprayer mechanism animation",
+          "caption": "CAD animation of the pan-and-tilt sprayer assembly."
+        }
       ]
     },
     {
@@ -227,11 +295,11 @@ window.RESEARCH_DATA = {
       "category": "control",
       "eyebrow": "Observers, interaction and collision detection",
       "status": "Published research · 2021–2026",
-      "summary": "Manipulator control, sensorless collision detection, obstacle avoidance and human-in-the-loop interaction using perturbation-observer methods.",
+      "summary": "My work applies perturbation-observer methods to manipulator control, collision detection and obstacle avoidance. I am first author on reduced-dynamics control of a compliant manipulator and co-author on impedance-control, trajectory-tracking and human-in-the-loop knee-exoskeleton torque-control studies.",
       "details": [
         "First author on compliant-manipulator control using reduced dynamics and a sliding perturbation observer.",
-        "Worked on six-DOF manipulator control, sensorless collision detection and artificial-potential-field obstacle avoidance. Earlier publications cover robot dynamics and trajectory tracking.",
-        "Co-authored impedance-control methods, high-payload trajectory tracking and adaptive torque control for human-in-the-loop knee exoskeletons."
+        "Studied six-DOF manipulator control, sensorless collision detection and artificial-potential-field obstacle avoidance.",
+        "Co-authored studies on impedance control, high-payload trajectory tracking, robot dynamics and adaptive torque control for human-in-the-loop knee exoskeletons."
       ],
       "keyPoints": [
         "Reduced-dynamics compliant control",
@@ -254,6 +322,36 @@ window.RESEARCH_DATA = {
         "c2",
         "c3",
         "c4"
+      ],
+      "image": "media/control-manipulator.webp",
+      "imageAlt": "Two-link compliant manipulator with variable-stiffness actuators",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/control-manipulator.webp",
+          "alt": "Two-link compliant manipulator with variable-stiffness actuators",
+          "caption": "Compliant manipulator experimental platform."
+        },
+        {
+          "src": "media/control-actuator-dynamics.webp",
+          "alt": "Variable-stiffness actuator modules and two-link manipulator dynamics diagram",
+          "caption": "Actuator structure and manipulator dynamics."
+        },
+        {
+          "src": "media/control-observer-framework.webp",
+          "alt": "Feedback control diagram with PID and a sliding perturbation observer",
+          "caption": "Manipulator control framework using a sliding perturbation observer."
+        },
+        {
+          "src": "media/control-exoskeleton-hardware.webp",
+          "alt": "Knee exoskeleton hardware and real-time control components",
+          "caption": "Knee exoskeleton experimental hardware and control components."
+        },
+        {
+          "src": "media/control-exoskeleton-framework.webp",
+          "alt": "Robust sliding controller and sliding perturbation observer in an exoskeleton torque-control diagram",
+          "caption": "Observer-based exoskeleton control framework."
+        }
       ]
     },
     {
@@ -262,10 +360,10 @@ window.RESEARCH_DATA = {
       "category": "control",
       "eyebrow": "Graduate research at Pusan National University",
       "status": "Research experience · 2020–2023",
-      "summary": "An eight-DOF reactor-dismantling simulator and research on Neuromeka Indy7 haptic teleoperation.",
+      "summary": "At Pusan National University, I developed an eight-DOF reactor-dismantling simulator in MATLAB/Simulink and Simscape Multibody. The simulator includes kinematics, dynamics, trajectory tracking and obstacle interaction. I also worked on haptic teleoperation with the Neuromeka Indy7.",
       "details": [
-        "Developed an eight-DOF reactor-dismantling simulator using MATLAB/Simulink and Simscape Multibody, including kinematics, dynamics, trajectory tracking and obstacle interaction.",
-        "Worked on Neuromeka Indy7 haptic teleoperation in the Measurement and Control Laboratory at Pusan National University."
+        "Implemented kinematics, dynamics, trajectory tracking and obstacle interaction for an eight-DOF reactor-dismantling simulator using MATLAB/Simulink and Simscape Multibody.",
+        "Worked on Neuromeka Indy7 haptic teleoperation in the Measurement and Control Laboratory."
       ],
       "keyPoints": [
         "Eight-DOF simulator",
@@ -279,18 +377,37 @@ window.RESEARCH_DATA = {
         "Haptic teleoperation"
       ],
       "video": null,
-      "relatedPublicationIds": []
+      "relatedPublicationIds": [],
+      "image": "media/reactor-simulator.webp",
+      "imageAlt": "Reactor vessel internals and a robot manipulator in a virtual dismantling simulator",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/reactor-simulator.webp",
+          "alt": "Reactor vessel internals and a robot manipulator in a virtual dismantling simulator",
+          "caption": "Virtual reactor-dismantling environment."
+        },
+        {
+          "src": "media/reactor-teleoperation-framework.webp",
+          "alt": "Haptic teleoperation, trajectory generation, collision detection, and obstacle avoidance workflow",
+          "caption": "Teleoperation and obstacle-interaction framework."
+        },
+        {
+          "src": "media/reactor-obstacle-avoidance.webp",
+          "alt": "Sequence of robot end-effector positions around obstacles in reactor vessel internals",
+          "caption": "Obstacle interaction and end-effector motion in the simulated environment."
+        }
+      ]
     },
     {
       "id": "omni-ripe",
       "title": "OmniRIPE and Touch-Ripe",
       "category": "perception",
-      "eyebrow": "Sensing innovation",
+      "eyebrow": "Non-destructive fruit assessment",
       "status": "OmniRIPE invention disclosure filed",
-      "summary": "Non-destructive fruit firmness and ripeness assessment, with handheld Touch-Ripe demonstrations.",
+      "summary": "I am a co-inventor on the filed OmniRIPE invention disclosure for non-destructive fruit firmness and ripeness assessment. I also contributed to demonstrations of the Handheld Touch-Ripe system.",
       "details": [
-        "Co-inventor on the filed OmniRIPE invention disclosure for non-destructive fruit firmness and ripeness assessment.",
-        "Contributed to Handheld Touch-Ripe demonstrations."
+        "Co-inventor on the filed OmniRIPE invention disclosure for non-destructive fruit firmness and ripeness assessment; contributed to Handheld Touch-Ripe demonstrations."
       ],
       "keyPoints": [
         "Non-destructive fruit assessment",
@@ -300,10 +417,25 @@ window.RESEARCH_DATA = {
       "tags": [
         "Fruit firmness",
         "Ripeness assessment",
-        "Technology translation"
+        "Non-destructive assessment"
       ],
       "video": null,
-      "relatedPublicationIds": []
+      "relatedPublicationIds": [],
+      "image": "media/omniripe-applications.webp",
+      "imageAlt": "Fruit-assessment device illustrations in handheld and pack-line application settings",
+      "imageFit": "contain",
+      "images": [
+        {
+          "src": "media/omniripe-applications.webp",
+          "alt": "Fruit-assessment device illustrations in handheld and pack-line application settings",
+          "caption": "Fruit-assessment device illustrations and application settings."
+        },
+        {
+          "src": "media/touch-ripe-assessment.webp",
+          "alt": "Fruit assessment sequence showing collection, physical measurements, tactile palpation, and reference firmness readings",
+          "caption": "Fruit sampling and measurement workflow."
+        }
+      ]
     },
     {
       "id": "wearable-sensing",
@@ -311,9 +443,9 @@ window.RESEARCH_DATA = {
       "category": "perception",
       "eyebrow": "Collaborative manuscript",
       "status": "In preparation",
-      "summary": "A tactile–FSR fusion approach to on-tree, non-destructive maturity assessment.",
+      "summary": "A collaborative manuscript on wearable multimodal sensing for on-tree, non-destructive maturity assessment using a tactile–FSR fusion approach. The manuscript is in preparation.",
       "details": [
-        "Collaborative manuscript in preparation: Wearable Multimodal Sensing for On-Tree Non-destructive Maturity Assessments: A Tactile-FSR Fusion Approach."
+        "Collaborative work on wearable tactile–FSR sensing for non-destructive maturity assessment of fruit on the tree."
       ],
       "keyPoints": [
         "Wearable multimodal sensing",
