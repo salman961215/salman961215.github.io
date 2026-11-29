@@ -46,3 +46,10 @@ Remaining conceptual diagrams are original illustrations.
 
 Optional next additions: direct Google Scholar URL, new project media, updates
 to affiliation or publication statuses.
+
+STANDALONE PROJECT PAGES
+Each research project has its own projects/<id>.html page. After changing
+project text, media, or relatedPublicationIds in research-data.js, regenerate:
+  python build-projects.py
+Project pages link to their relevant papers in the main Publications section.
+Publication-status text is intentionally absent from project cards and pages.

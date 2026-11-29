@@ -162,7 +162,7 @@ window.RESEARCH_DATA = {
       "category": "haptics",
       "eyebrow": "Learning from human demonstrations",
       "status": "Submitted to ICRA 2027",
-      "summary": "Hapti-Harvest studies contact-aware tomato harvesting using a diffusion policy guided by haptic demonstrations. My contributions include haptic teleoperation, demonstration data collection, robot integration, experiments and manuscript writing. The work is submitted to ICRA 2027.",
+      "summary": "Hapti-Harvest studies contact-aware tomato harvesting using a diffusion policy guided by haptic demonstrations. My contributions include haptic teleoperation, demonstration data collection, robot integration, experiments and manuscript writing.",
       "details": [
         "Contributed haptic teleoperation and demonstration data for a diffusion policy for contact-aware tomato harvesting.",
         "Contributed to robot integration, experiments and manuscript writing."
@@ -201,14 +201,13 @@ window.RESEARCH_DATA = {
       "category": "control",
       "eyebrow": "Whole-body mobile manipulation",
       "status": "Submitted to ICRA 2027",
-      "summary": "I co-authored WITR, a study of whole-body informed transition refinement for mobile bimanual manipulation, submitted to ICRA 2027.",
+      "summary": "I co-authored WITR, a study of whole-body informed transition refinement for mobile bimanual manipulation.",
       "details": [
         "Co-authored the study on whole-body informed transition refinement for mobile bimanual manipulation."
       ],
       "keyPoints": [
         "Whole-body transition refinement",
-        "Mobile bimanual manipulation",
-        "Co-authored ICRA 2027 submission"
+        "Mobile bimanual manipulation"
       ],
       "tags": [
         "Whole-body control",
@@ -248,8 +247,7 @@ window.RESEARCH_DATA = {
       "summary": "I adapted CLIP and BLIP-2 for plant-disease perception and developed language–perception integration for greenhouse management. The research includes CLIP-LLM, BLIP-LLM and a review of the perception-to-actuation pipeline for disease detection and precision spraying.",
       "details": [
         "Adapted CLIP and BLIP-2 for plant-disease perception and integrated language-based decisions with agricultural robotics research.",
-        "BLIP-2 achieved 88.51% accuracy and 80.00% macro-F1 on 2,141 source-independent cassava test images.",
-        "CLIP-LLM was published at ICINCO 2025. BLIP-LLM is accepted and in press. The sense-decide-spray review is under review with minor revision."
+        "BLIP-2 achieved 88.51% accuracy and 80.00% macro-F1 on 2,141 source-independent cassava test images."
       ],
       "keyPoints": [
         "2,141 source-independent test images",
@@ -441,9 +439,9 @@ window.RESEARCH_DATA = {
       "id": "wearable-sensing",
       "title": "Wearable multimodal maturity sensing",
       "category": "perception",
-      "eyebrow": "Collaborative manuscript",
+      "eyebrow": "Wearable sensor fusion",
       "status": "In preparation",
-      "summary": "A collaborative manuscript on wearable multimodal sensing for on-tree, non-destructive maturity assessment using a tactile–FSR fusion approach. The manuscript is in preparation.",
+      "summary": "Collaborative research on wearable multimodal sensing for on-tree, non-destructive maturity assessment using a tactile–FSR fusion approach.",
       "details": [
         "Collaborative work on wearable tactile–FSR sensing for non-destructive maturity assessment of fruit on the tree."
       ],

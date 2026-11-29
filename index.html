@@ -8,9 +8,9 @@
   <title>Muhammad Salman | Robotics Research</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="research-data.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261129-project-pages">
+  <script src="research-data.js?v=20261129-project-pages" defer></script>
+  <script src="app.js?v=20261129-project-pages" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,6 +61,7 @@
 
     <section id="publications" class="section" aria-labelledby="publications-title">
       <div class="section-heading"><p class="eyebrow">Selected academic work &amp; ongoing research</p><h2 id="publications-title">Publications</h2></div>
+      <div id="publication-context" class="publication-context" hidden><span id="publication-context-label"></span><button id="clear-project-filter">Show all publications</button></div>
       <div class="publication-tools"><div class="publication-tabs" role="group" aria-label="Filter publications"><button class="pub-tab active" data-status="published" aria-pressed="true">Published <span>11</span></button><button class="pub-tab" data-status="ongoing" aria-pressed="false">Ongoing work <span>7</span></button><button class="pub-tab" data-status="all" aria-pressed="false">All</button></div><label class="publication-search"><input id="publication-search" type="search" placeholder="Search publications" aria-label="Search publications by title, author, or venue"></label></div>
       <p id="publication-count" class="sr-only" aria-live="polite"></p><div id="publication-list"></div>
       <p class="section-note">Accepted, submitted, under-review, and in-preparation manuscripts are labelled separately from published work.</p>
@@ -101,6 +102,5 @@
     </section>
   </main>
   <footer class="wrapper"><p>© 2026 Muhammad Salman</p><a href="#about">Back to top ↑</a></footer>
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Close project details">×</button><div id="dialog-content"></div></dialog>
 </body>
 </html>
