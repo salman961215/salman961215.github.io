@@ -1,4 +1,4 @@
-"""Regenerate the standalone project pages from research-data.js."""
+"""Generate homepage content and standalone project pages from research-data.js."""
 from pathlib import Path
 from html import escape
 from urllib.parse import quote, urlsplit
@@ -6,7 +6,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "20261129-project-pages"
+VERSION = "20261129-static-content"
 DATA = json.loads((ROOT / "research-data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 PROJECTS = DATA["projects"]
 IDS = [p["id"] for p in PROJECTS]
@@ -42,6 +42,46 @@ def video_html(video, index):
     else:
         raise ValueError("Unsupported project video")
     return f'<figure class="media-item video-item">{player}<figcaption><strong>{title}</strong>{caption}</figcaption></figure>'
+
+def home_asset(value):
+    url = asset(value)
+    return url[3:] if url.startswith("../") else url
+
+def project_card(project):
+    pid = project["id"]
+    image = ""
+    if project.get("image"):
+        fit = "cover" if project.get("imageFit") == "cover" else "contain"
+        image = f'<div class="project-art image-fit-{fit}"><img class="project-image" src="{home_asset(project["image"])}" alt="{text(project.get("imageAlt") or project["title"])}" loading="lazy" draggable="false"></div>'
+    videos = [v for v in [project.get("video"), *project.get("videos", [])] if v]
+    count = len({(v.get("type"), v.get("src") or v.get("id")) for v in videos})
+    video_label = f'{count} video{"s" if count != 1 else ""}' if count else ""
+    related = ",".join(project.get("relatedPublicationIds", []))
+    return f'<article class="project-card {"" if image else "text-only"}" data-project-id="{pid}" data-category="{text(project["category"])}" data-related-publications="{text(related)}">{image}<div class="project-body"><div class="project-meta"><span>{text(project["eyebrow"])}</span></div><h3>{text(project["title"])}</h3><p>{text(project["summary"])}</p><div class="project-bottom"><a class="project-open" href="projects/{pid}.html" data-project="{pid}" aria-label="View {text(project["title"])} project">View project <span aria-hidden="true">→</span></a><span class="video-status">{video_label}</span></div></div></article>'
+
+def publication_entry(publication):
+    pub = publication
+    authors = text(pub["authors"]).replace("Salman, M.", "<strong>Salman, M.</strong>")
+    status = f' <span class="pub-status">{text(pub["status"])}</span>' if pub["status"] != "published" else ""
+    doi = f'<a class="pub-doi" href="https://doi.org/{quote(pub["doi"], safe="/")}" target="_blank" rel="noopener" aria-label="Read {text(pub["title"])} via DOI">DOI ↗</a>' if pub.get("doi") else ""
+    return f'<article class="publication" id="publication-{text(pub["id"])}" data-publication-id="{text(pub["id"])}" data-status="{text(pub["status"])}"><span class="pub-year">{pub.get("year") or "—"}</span><div><h3 class="pub-title">{text(pub["title"])}</h3><p class="pub-authors">{authors}</p><p class="pub-venue">{text(pub["venue"])}{status}</p></div>{doi}</article>'
+
+def render_homepage():
+    path = ROOT / "index.html"
+    html = path.read_text(encoding="utf-8")
+    blocks = {
+        "PROJECTS": "\n".join(project_card(project) for project in PROJECTS),
+        "PUBLICATIONS": "\n".join(publication_entry(pub) for pub in sorted(DATA["publications"], key=lambda pub: pub.get("year") or 0, reverse=True)),
+        "SKILLS": "\n".join(f'<div class="skill-group"><h4>{text(group["label"])}</h4><p>{" · ".join(text(item) for item in group["items"])}</p></div>' for group in DATA["skills"] if group["label"] != "Languages"),
+    }
+    for name, content in blocks.items():
+        start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
+        assert html.count(start) == html.count(end) == 1, f"Missing or duplicate {name} build markers"
+        before, remaining = html.split(start, 1)
+        _, after = remaining.split(end, 1)
+        html = before + start + "\n" + content + "\n" + end + after
+    html = re.sub(r'(<span id="project-count">).*?(</span>)', lambda match: match[1] + str(len(PROJECTS)) + match[2], html)
+    path.write_text(html, encoding="utf-8")
 
 def project_html(project):
     pid = project["id"]
@@ -92,7 +132,7 @@ def project_html(project):
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrapper">
     <a class="wordmark" href="../index.html#about">Muhammad Salman</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#teaching">Teaching</a><a href="../Muhammad_Salman_CV.pdf" target="_blank" rel="noopener">Resume ↗</a></nav>
   </header>
   <main id="main" class="project-page wrapper">
@@ -119,4 +159,5 @@ if __name__ == "__main__":
     destination.mkdir(exist_ok=True)
     for project in PROJECTS:
         (destination / f'{project["id"]}.html').write_text(project_html(project), encoding="utf-8")
-    print(f"Generated {len(PROJECTS)} standalone project pages.")
+    render_homepage()
+    print(f"Generated {len(PROJECTS)} standalone project pages and homepage entries for {len(DATA['publications'])} publications.")

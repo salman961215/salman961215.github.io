@@ -15,3 +15,6 @@ navigation.addEventListener('click',event=>{
 document.addEventListener('contextmenu',event=>{
   if(event.target.closest('img,video'))event.preventDefault();
 });
+
+document.documentElement.classList.add('js-enabled');
+menuButton.hidden=false;

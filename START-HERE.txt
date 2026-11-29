@@ -48,6 +48,7 @@ Optional next additions: direct Google Scholar URL, new project media, updates
 to affiliation or publication statuses.
 
 STANDALONE PROJECT PAGES
+The homepage projects, publication list, and skills are generated as plain HTML.
 Each research project has its own projects/<id>.html page. After changing
 project text, media, or relatedPublicationIds in research-data.js, regenerate:
   python build-projects.py
