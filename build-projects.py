@@ -8,8 +8,12 @@ import re
 ROOT = Path(__file__).resolve().parent
 VERSION = "20261129-search-video"
 SITE_URL = "https://salman961215.github.io/"
-# Change this date when the generated page content changes, not on every build.
+# Baseline publication date; record later content changes per URL below.
 CONTENT_UPDATED = "2026-11-29"
+PAGE_UPDATED = {
+    SITE_URL: "2026-12-03",
+    SITE_URL + "projects/witr.html": "2026-12-03",
+}
 DATA = json.loads((ROOT / "research-data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 PROJECTS = DATA["projects"]
 IDS = [p["id"] for p in PROJECTS]
@@ -185,7 +189,7 @@ if __name__ == "__main__":
     render_homepage()
     urls = [SITE_URL, *[f"{SITE_URL}projects/{pid}.html" for pid in IDS]]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += "".join(f"  <url><loc>{text(url)}</loc><lastmod>{CONTENT_UPDATED}</lastmod></url>\n" for url in urls)
+    sitemap += "".join(f"  <url><loc>{text(url)}</loc><lastmod>{PAGE_UPDATED.get(url, CONTENT_UPDATED)}</lastmod></url>\n" for url in urls)
     (ROOT / "sitemap.xml").write_text(sitemap + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     print(f"Generated {len(PROJECTS)} standalone project pages and homepage entries for {len(DATA['publications'])} publications.")

@@ -202,9 +202,9 @@ window.RESEARCH_DATA = {
       "category": "control",
       "eyebrow": "Whole-body mobile manipulation",
       "status": "Submitted to ICRA 2027",
-      "summary": "I co-authored WITR, a study of whole-body informed transition refinement for mobile bimanual manipulation.",
+      "summary": "I co-authored WITR, an anytime planner for long-horizon mobile bimanual manipulation. It reuses information from failed motions and refines whole-body configurations to improve planning success and efficiency, with evaluation in simulation and on a physical TIAGo Pro.",
       "details": [
-        "Co-authored the study on whole-body informed transition refinement for mobile bimanual manipulation."
+        "Across the simulation benchmarks, endpoint failure attribution increased the aggregate solve rate from 70.8% to 95.8%. A pre-IK gate avoids unnecessary inverse-kinematics calls during refinement."
       ],
       "keyPoints": [
         "Whole-body transition refinement",
