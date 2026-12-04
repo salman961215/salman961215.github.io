@@ -7,16 +7,20 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 VERSION = "20261129-search-video"
+STYLE_VERSION = "20261204-funding"
 SITE_URL = "https://salman961215.github.io/"
 # Baseline publication date; record later content changes per URL below.
 CONTENT_UPDATED = "2026-11-29"
 PAGE_UPDATED = {
-    SITE_URL: "2026-12-03",
+    SITE_URL: "2026-12-04",
     SITE_URL + "projects/witr.html": "2026-12-03",
+    SITE_URL + "projects/plant-perception.html": "2026-12-04",
 }
 DATA = json.loads((ROOT / "research-data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 PROJECTS = DATA["projects"]
 IDS = [p["id"] for p in PROJECTS]
+FUNDED_PROJECTS = DATA.get("fundedProjects", [])
+assert all(funding["projectId"] in IDS for funding in FUNDED_PROJECTS), "Unknown funded project reference"
 assert len(set(IDS)) == len(IDS), "Duplicate project IDs"
 assert all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", pid) for pid in IDS)
 
@@ -89,11 +93,16 @@ def publication_entry(publication):
     doi = f'<a class="pub-doi" href="https://doi.org/{quote(pub["doi"], safe="/")}" target="_blank" rel="noopener" aria-label="Read {text(pub["title"])} via DOI">DOI ↗</a>' if pub.get("doi") else ""
     return f'<article class="publication" id="publication-{text(pub["id"])}" data-publication-id="{text(pub["id"])}" data-status="{text(pub["status"])}"><span class="pub-year">{pub.get("year") or "—"}</span><div><h3 class="pub-title">{text(pub["title"])}</h3><p class="pub-authors">{authors}</p><p class="pub-venue">{text(pub["venue"])}{status}</p></div>{doi}</article>'
 
+def funding_entry(funding, *, project_page=False):
+    link = '<a class="section-link" href="../index.html#funded-projects">All funded projects →</a>' if project_page else f'<a class="section-link" href="projects/{quote(funding["projectId"])}.html#funding">View related research →</a>'
+    return f'<article class="funded-project"><h3>{text(funding["title"])}</h3><p class="funding-meta">Funded by <strong>{text(funding["funder"])}</strong> · <strong>{text(funding["funding"])}</strong> · {text(funding["agreement"])}</p><p class="funding-roles"><strong>Principal investigator:</strong> {text(funding["principalInvestigator"])} · <strong>My role:</strong> {text(funding["role"])}</p><p>{text(funding["contribution"])}</p><p><strong>Scope:</strong> {text(funding["scope"])}</p>{link}</article>'
+
 def render_homepage():
     path = ROOT / "index.html"
     html = path.read_text(encoding="utf-8")
     blocks = {
         "PROJECTS": "\n".join(project_card(project) for project in PROJECTS),
+        "FUNDED_PROJECTS": "\n".join(funding_entry(funding) for funding in FUNDED_PROJECTS),
         "PUBLICATIONS": "\n".join(publication_entry(pub) for pub in sorted(DATA["publications"], key=lambda pub: pub.get("year") or 0, reverse=True)),
         "SKILLS": "\n".join(f'<div class="skill-group"><h4>{text(group["label"])}</h4><p>{" · ".join(text(item) for item in group["items"])}</p></div>' for group in DATA["skills"] if group["label"] != "Languages"),
     }
@@ -118,6 +127,8 @@ def project_html(project):
         figure = f'<figure class="project-detail-figure"><img src="{asset(image)}" alt="{text(project.get("imageAlt") or project["title"])}" draggable="false">{caption}</figure>'
     details = "".join(f"<p>{text(paragraph)}</p>" for paragraph in project.get("details", []))
     overview = f'<section class="project-overview"><h2>Overview</h2>{details}</section>' if details else ""
+    funding_entries = "".join(funding_entry(funding, project_page=True) for funding in FUNDED_PROJECTS if funding["projectId"] == pid)
+    funding_section = f'<section id="funding" class="project-funding" aria-labelledby="funding-title"><h2 id="funding-title">Funded project</h2>{funding_entries}</section>' if funding_entries else ""
     videos = [v for v in [project.get("video"), *project.get("videos", [])] if v]
     seen = set()
     unique_videos = []
@@ -152,7 +163,7 @@ def project_html(project):
   <link rel="canonical" href="{SITE_URL}projects/{pid}.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v={VERSION}">
+  <link rel="stylesheet" href="../style.css?v={STYLE_VERSION}">
   <script src="../project.js?v={VERSION}" defer></script>
 </head>
 <body>
@@ -170,6 +181,7 @@ def project_html(project):
       <p class="lead">{summary}</p>
       {hero}
       {overview}
+      {funding_section}
       {demonstrations}
       {figures}
       {related}

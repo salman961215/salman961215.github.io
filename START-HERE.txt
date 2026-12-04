@@ -55,6 +55,11 @@ project text, media, or relatedPublicationIds in research-data.js, regenerate:
 Project pages link to their relevant papers in the main Publications section.
 Publication-status text is intentionally absent from project cards and pages.
 
+FUNDED PROJECTS
+Edit fundedProjects in research-data.js, then run python build-projects.py.
+Each entry appears as plain HTML on the homepage and on the project page
+matched by projectId. Keep the principal investigator and your own role distinct.
+
 FEATURED VIDEO
 Set "featured": true on one file video in a project's videos array to use it
 as the homepage card preview and the lead video on its project page. It plays

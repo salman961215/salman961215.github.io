@@ -462,6 +462,20 @@ window.RESEARCH_DATA = {
       ]
     }
   ],
+  "fundedProjects": [
+    {
+      "id": "silal-precision-spraying",
+      "projectId": "plant-perception",
+      "title": "Precision Spraying for Disease Control in the UAE",
+      "funder": "Silal",
+      "funding": "AED 600,000 (approximately USD 163,000)",
+      "agreement": "Signed contract · 6-month phase",
+      "principalInvestigator": "Dr. Irfan Hussain",
+      "role": "Team Lead and lead proposal author",
+      "contribution": "I wrote the project proposals and led the project team, negotiating the objectives, problem statement and hypotheses directly with Silal.",
+      "scope": "A vision-guided precision-spraying device with a camera, embedded AI and a PWM-controlled nozzle for greenhouse pest and disease control, from detection models to laboratory testing."
+    }
+  ],
   "publications": [
     {
       "id": "j1",
